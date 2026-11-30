@@ -26,6 +26,10 @@ The demo works without a Gemini key. To enable live diagnosis, copy `.env.exampl
 
 ## Demo
 
+[![RunRelay animated demo showing the interactive 3D dashboard, simulated replay, and review safeguard](docs/runrelay-demo.webp)](docs/runrelay-demo.mp4)
+
+The recording shows the 3D hover effect and the workflow from **WAIT** through simulated replay to **REVIEW**. [Open the MP4](docs/runrelay-demo.mp4)
+
 | Scenario | Server decision | Operator action |
 | --- | --- | --- |
 | Missing feed | **WAIT** | Click **Analyze incident**, then click a cited ID to open its fixture excerpt. Reconcile and Publish are blocked behind Ingest. |
@@ -65,7 +69,7 @@ npm run test:smoke
 
 Set `RUNRELAY_SMOKE_BROWSER` to a local Chromium-compatible browser executable to use it for smoke testing.
 
-Verified locally with Node 26.13.1 and npm 11.20.0. Lint, type checking, production build, 14 automated tests, and 2 production-server smoke tests passed. The smoke tests covered the desktop Chrome workflow, evidence expansion, approval, refresh, both REVIEW variants, and concurrent HTTP requests persisting one replay. The suite covers mocked Gemini, invalid citations, unavailable credentials, timeouts, stale or missing approval, duplicate attempts, and model recommendations conflicting with the gate. The live Gemini smoke test is unverified because a key was unavailable.
+Verified locally with Node 26.13.1 and npm 11.20.0. Lint, type checking, production build, 14 automated tests, and 3 production-server smoke tests passed. The smoke tests covered the desktop Chrome workflow, evidence expansion, approval, refresh, both REVIEW variants, concurrent HTTP requests persisting one replay, pointer tilt, reduced motion, and a 390px viewport. The suite covers mocked Gemini, invalid citations, unavailable credentials, timeouts, stale or missing approval, duplicate attempts, and model recommendations conflicting with the gate. The live Gemini smoke test is unverified because a key was unavailable.
 
 ## Limits
 
