@@ -26,7 +26,9 @@ The demo works without a Gemini key. To enable live diagnosis, copy `.env.exampl
 
 ## Demo
 
-[Watch the RunRelay demo (MP4)](docs/runrelay-demo.mp4). The recording shows the 3D scene responding to the pointer and the workflow from **WAIT** through simulated replay to **REVIEW**.
+[![RunRelay animated demo showing the interactive 3D dashboard, simulated replay, and review safeguard](docs/runrelay-demo.webp)](docs/runrelay-demo.mp4)
+
+The recording shows the 3D hover effect and the workflow from **WAIT** through simulated replay to **REVIEW**. [Open the MP4](docs/runrelay-demo.mp4)
 
 | Scenario | Server decision | Operator action |
 | --- | --- | --- |
