@@ -36,7 +36,7 @@ The recording shows the 3D hover effect and the workflow from **WAIT** through s
 | Feed arrived · verified no write | **REQUEST REPLAY** | Analyze, check **I approve one simulated replay**, click **Approve simulated replay**, and review the audit trail. |
 | Feed arrived · existing write or unknown write | **REVIEW** | Select either variant. The replay control stays disabled and shows the reason. |
 
-The same demo session can replay the batch once, even after switching scenarios or refreshing the tab. **Reset demo** starts a new simulation in that tab and clears the visible audit trail. Completed replay records are appended to `.runrelay/audit.jsonl`.
+The same demo session can replay the batch once, even after switching scenarios or refreshing the tab. **Reset demo** starts a new simulation in that tab and clears the visible audit trail. Local replay records are appended to `.runrelay/audit.jsonl`. The Vercel demo uses temporary storage for its replay audit.
 
 ## Architecture
 
@@ -73,4 +73,4 @@ Verified locally with Node 26.13.1 and npm 11.20.0. Lint, type checking, product
 
 ## Limits
 
-The app is designed for a local, single-process demo. Active state is held in server memory and expires or clears when the server restarts. The audit file records completed simulations and is not used to restore sessions. The app uses local fixtures and has no database, authentication, live scheduler, or production integration.
+This is a single-instance simulation. Active state lives in server memory and can expire or clear when the instance changes. On Vercel, refresh the page and analyze again if your session expires. The audit file records completed simulations and is not used to restore sessions. The app uses local fixtures and has no database, authentication, live scheduler, or production integration.

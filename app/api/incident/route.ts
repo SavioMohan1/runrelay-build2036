@@ -1,4 +1,5 @@
 import { appendFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { commandSchema, IncidentSessions } from "../../../lib/session";
 
@@ -6,7 +7,7 @@ export const runtime = "nodejs";
 
 const processState = globalThis as typeof globalThis & { runRelaySessions?: IncidentSessions };
 const sessions = processState.runRelaySessions ??= new IncidentSessions((record) => {
-  const directory = join(process.cwd(), ".runrelay");
+  const directory = process.env.VERCEL === "1" ? join(tmpdir(), "runrelay") : join(process.cwd(), ".runrelay");
   mkdirSync(directory, { recursive: true });
   appendFileSync(join(directory, "audit.jsonl"), JSON.stringify(record) + "\n", "utf8");
 });

@@ -193,7 +193,7 @@ export default function Dashboard() {
                   </div>
                 </section>
                 <section className="panel" aria-labelledby="audit-heading">
-                  <div className="panel-heading"><h2 id="audit-heading">Audit trail</h2><span className="metadata">Local demo</span></div>
+                  <div className="panel-heading"><h2 id="audit-heading">Audit trail</h2><span className="metadata">This session</span></div>
                   {state.audit.length ? <ol className="audit" aria-live="polite">
                     {[...state.audit].reverse().map(({ id, at, kind, message }) => (
                       <li key={id}><div><strong>{kind}</strong><time dateTime={at}>{displayTime(at)}</time></div><p>{message}</p></li>
