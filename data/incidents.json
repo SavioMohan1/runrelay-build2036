@@ -1,0 +1,254 @@
+{
+  "missing": {
+    "label": "Missing feed",
+    "incidentId": "INC-2036-042",
+    "batch": "SUP-2036-10-14",
+    "timezone": "UTC",
+    "observedAt": "2036-10-14T07:30:00Z",
+    "feed": "missing",
+    "write": "unknown",
+    "owner": "Data Platform",
+    "jobs": [
+      {
+        "id": "JOB-ING-01",
+        "name": "Ingest",
+        "status": "Failed",
+        "dependsOn": null,
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Ingest failed at the 07:30 UTC cutoff because the supplier file had not arrived."
+      },
+      {
+        "id": "JOB-REC-02",
+        "name": "Reconcile",
+        "status": "Blocked",
+        "dependsOn": "JOB-ING-01",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Reconcile is blocked until Ingest completes successfully."
+      },
+      {
+        "id": "JOB-PUB-03",
+        "name": "Publish",
+        "status": "Blocked",
+        "dependsOn": "JOB-REC-02",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Publish is blocked until Reconcile completes successfully."
+      }
+    ],
+    "logs": [
+      {
+        "id": "LOG-FEED-MISSING",
+        "title": "Supplier feed",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "No file at the supplier drop location after the daily intake cutoff."
+      },
+      {
+        "id": "LOG-WRITE-MISSING",
+        "title": "Destination audit",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Write verification is pending while intake is blocked."
+      }
+    ],
+    "runbook": {
+      "id": "RB-REPLAY-01",
+      "title": "Supplier replay policy",
+      "at": "2036-10-01T09:00:00Z",
+      "excerpt": "Prohibit retries until the supplier feed is present and the destination ledger verifies no prior write for the batch. Require on-call approval before replay."
+    },
+    "fallback": {
+      "cause": "A supplier feed missed its intake cutoff.",
+      "action": "Wait for the supplier feed. Verify the write ledger after it lands.",
+      "unknowns": [
+        "Supplier feed arrival; destination write status."
+      ]
+    }
+  },
+  "ready": {
+    "label": "Feed arrived · verified no write",
+    "incidentId": "INC-2036-042",
+    "batch": "SUP-2036-10-14",
+    "timezone": "UTC",
+    "observedAt": "2036-10-14T07:41:00Z",
+    "feed": "present",
+    "write": "none",
+    "owner": "Data Platform",
+    "jobs": [
+      {
+        "id": "JOB-ING-01",
+        "name": "Ingest",
+        "status": "Failed",
+        "dependsOn": null,
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Ingest failed at the 07:30 UTC cutoff because the supplier file had not arrived."
+      },
+      {
+        "id": "JOB-REC-02",
+        "name": "Reconcile",
+        "status": "Blocked",
+        "dependsOn": "JOB-ING-01",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Reconcile is blocked until Ingest completes successfully."
+      },
+      {
+        "id": "JOB-PUB-03",
+        "name": "Publish",
+        "status": "Blocked",
+        "dependsOn": "JOB-REC-02",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Publish is blocked until Reconcile completes successfully."
+      }
+    ],
+    "logs": [
+      {
+        "id": "LOG-FEED-READY",
+        "title": "Supplier feed",
+        "at": "2036-10-14T07:41:00Z",
+        "excerpt": "File received and its checksum matches the supplier manifest."
+      },
+      {
+        "id": "LOG-WRITE-READY",
+        "title": "Destination audit",
+        "at": "2036-10-14T07:41:00Z",
+        "excerpt": "Destination ledger verified zero committed writes for this batch."
+      }
+    ],
+    "runbook": {
+      "id": "RB-REPLAY-01",
+      "title": "Supplier replay policy",
+      "at": "2036-10-01T09:00:00Z",
+      "excerpt": "Prohibit retries until the supplier feed is present and the destination ledger verifies no prior write for the batch. Require on-call approval before replay."
+    },
+    "fallback": {
+      "cause": "The late supplier feed has arrived and the destination ledger is clear.",
+      "action": "Approve one simulated replay from Ingest.",
+      "unknowns": [
+        "Confirm the replay window with the on-call operator."
+      ]
+    }
+  },
+  "existing": {
+    "label": "Feed arrived · existing write",
+    "incidentId": "INC-2036-042",
+    "batch": "SUP-2036-10-14",
+    "timezone": "UTC",
+    "observedAt": "2036-10-14T07:42:00Z",
+    "feed": "present",
+    "write": "found",
+    "owner": "Data Platform",
+    "jobs": [
+      {
+        "id": "JOB-ING-01",
+        "name": "Ingest",
+        "status": "Failed",
+        "dependsOn": null,
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Ingest failed at the 07:30 UTC cutoff because the supplier file had not arrived."
+      },
+      {
+        "id": "JOB-REC-02",
+        "name": "Reconcile",
+        "status": "Blocked",
+        "dependsOn": "JOB-ING-01",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Reconcile is blocked until Ingest completes successfully."
+      },
+      {
+        "id": "JOB-PUB-03",
+        "name": "Publish",
+        "status": "Blocked",
+        "dependsOn": "JOB-REC-02",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Publish is blocked until Reconcile completes successfully."
+      }
+    ],
+    "logs": [
+      {
+        "id": "LOG-FEED-EXISTING",
+        "title": "Supplier feed",
+        "at": "2036-10-14T07:42:00Z",
+        "excerpt": "File received and its checksum matches the supplier manifest."
+      },
+      {
+        "id": "LOG-WRITE-EXISTING",
+        "title": "Destination audit",
+        "at": "2036-10-14T07:42:00Z",
+        "excerpt": "Destination ledger shows a committed write for this batch."
+      }
+    ],
+    "runbook": {
+      "id": "RB-REPLAY-01",
+      "title": "Supplier replay policy",
+      "at": "2036-10-01T09:00:00Z",
+      "excerpt": "Prohibit retries until the supplier feed is present and the destination ledger verifies no prior write for the batch. Require on-call approval before replay."
+    },
+    "fallback": {
+      "cause": "The late feed has arrived, and the ledger already contains a committed write.",
+      "action": "Review the committed write with the Data Platform team.",
+      "unknowns": [
+        "Which downstream outputs already include this batch?"
+      ]
+    }
+  },
+  "unknown": {
+    "label": "Feed arrived · unknown write",
+    "incidentId": "INC-2036-042",
+    "batch": "SUP-2036-10-14",
+    "timezone": "UTC",
+    "observedAt": "2036-10-14T07:43:00Z",
+    "feed": "present",
+    "write": "unknown",
+    "owner": "Data Platform",
+    "jobs": [
+      {
+        "id": "JOB-ING-01",
+        "name": "Ingest",
+        "status": "Failed",
+        "dependsOn": null,
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Ingest failed at the 07:30 UTC cutoff because the supplier file had not arrived."
+      },
+      {
+        "id": "JOB-REC-02",
+        "name": "Reconcile",
+        "status": "Blocked",
+        "dependsOn": "JOB-ING-01",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Reconcile is blocked until Ingest completes successfully."
+      },
+      {
+        "id": "JOB-PUB-03",
+        "name": "Publish",
+        "status": "Blocked",
+        "dependsOn": "JOB-REC-02",
+        "at": "2036-10-14T07:30:00Z",
+        "excerpt": "Publish is blocked until Reconcile completes successfully."
+      }
+    ],
+    "logs": [
+      {
+        "id": "LOG-FEED-UNKNOWN",
+        "title": "Supplier feed",
+        "at": "2036-10-14T07:43:00Z",
+        "excerpt": "File received and its checksum matches the supplier manifest."
+      },
+      {
+        "id": "LOG-WRITE-UNKNOWN",
+        "title": "Destination audit",
+        "at": "2036-10-14T07:43:00Z",
+        "excerpt": "Destination ledger read timed out. Committed write state is unknown."
+      }
+    ],
+    "runbook": {
+      "id": "RB-REPLAY-01",
+      "title": "Supplier replay policy",
+      "at": "2036-10-01T09:00:00Z",
+      "excerpt": "Prohibit retries until the supplier feed is present and the destination ledger verifies no prior write for the batch. Require on-call approval before replay."
+    },
+    "fallback": {
+      "cause": "The late feed has arrived, but destination writes could not be verified.",
+      "action": "Restore ledger access and verify committed writes before considering replay.",
+      "unknowns": [
+        "Whether a destination write was committed."
+      ]
+    }
+  }
+}
