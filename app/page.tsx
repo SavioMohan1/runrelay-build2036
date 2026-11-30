@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RelayScene } from "./components/relay-scene";
 import type { SessionResponse, Snapshot } from "../lib/session";
 
 const storageKey = "runrelay-session";
@@ -68,6 +69,7 @@ export default function Dashboard() {
     evidenceNodes.current[id]?.focus({ preventScroll: true });
   }
 
+  const gateTone = state?.gate.allowed ? "ready" : state?.gate.decision === "REVIEW" ? "review" : "waiting";
   const disabledReason = state && (
     !state.gate.allowed ? state.gate.reason
       : !state.approvalId ? "Analyze the current scenario to request approval."
@@ -79,14 +81,18 @@ export default function Dashboard() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <span className="wordmark"><span className="brand-icon" aria-hidden="true">↻</span> RunRelay</span>
+          <span className="wordmark"><span className="brand-icon" aria-hidden="true"><i /><i /><i /></span> RunRelay</span>
           <span className="simulation"><span aria-hidden="true" /> Synthetic data · simulated replay</span>
         </div>
       </header>
       <main className="workspace">
         <section className="page-heading" aria-labelledby="page-title">
-          <div><h1 id="page-title">Incident triage</h1><p>Diagnose a failed batch and decide whether replay is safe.</p></div>
-          {state && <button className="ghost" disabled={!!pending} onClick={() => void run("reset")}>↻ <span>Reset demo</span></button>}
+          <div className="hero-copy">
+            {state && <p className="incident-id"><span aria-hidden="true" /> {state.incident.id} / {state.incident.batch}</p>}
+            <h1 id="page-title">Incident triage<span>.</span></h1>
+            <p className="hero-description">Trace a failed batch to its source and decide whether it’s safe to replay.</p>
+          </div>
+          <RelayScene status={gateTone} />
         </section>
         {error && <p className="error" role="alert">{error}</p>}
         {!state && !error && <p role="status">Loading incident…</p>}
@@ -94,16 +100,20 @@ export default function Dashboard() {
           <>
             <section className="incident-card" aria-labelledby="incident-heading">
               <div>
-                <p className="incident-id">{state.incident.id} <span> / </span> {state.incident.batch}</p>
                 <h2 id="incident-heading">Supplier feed reconciliation</h2>
                 <p className="metadata">Observed {state.incident.observedAt.slice(0, 10)} at {displayTime(state.incident.observedAt)}</p>
               </div>
-              <div className="scenario-field">
-                <label htmlFor="scenario">Demo scenario</label>
-                <select id="scenario" value={state.scenario} disabled={!!pending}
-                  onChange={(event) => void run("select", { scenario: event.target.value })}>
-                  {state.scenarios.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
-                </select>
+              <div className="scenario-controls">
+                <div className="scenario-field">
+                  <label htmlFor="scenario">Demo scenario</label>
+                  <select id="scenario" value={state.scenario} disabled={!!pending}
+                    onChange={(event) => void run("select", { scenario: event.target.value })}>
+                    {state.scenarios.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                  </select>
+                </div>
+                <button className="ghost" disabled={!!pending} onClick={() => void run("reset")}>
+                  <span aria-hidden="true">↻</span> Reset demo
+                </button>
               </div>
             </section>
             <div className="dashboard-grid">
@@ -112,7 +122,8 @@ export default function Dashboard() {
                   <div className="panel-heading"><h2 id="pipeline-heading">Affected jobs</h2><span className="metadata">Dependency chain</span></div>
                   <div className="pipeline">
                     {state.incident.jobs.map((job) => (
-                      <div className="job" key={job.id}>
+                      <div className="job" data-job-state={job.status.toLowerCase()} key={job.id}>
+                        <div className="job-icon" aria-hidden="true"><i /><i /><i /></div>
                         <div className="job-heading"><strong>{job.name}</strong>
                           <span className={job.status === "Failed" ? "badge failure" : "badge blocked"}>{job.status}</span>
                         </div>
@@ -121,10 +132,10 @@ export default function Dashboard() {
                     ))}
                   </div>
                 </section>
-                <section className="panel decision-panel" aria-labelledby="decision-heading">
+                <section className="panel decision-panel" data-signal={gateTone} aria-labelledby="decision-heading">
                   <div className="panel-heading">
                     <h2 id="decision-heading">Replay decision</h2>
-                    <span data-testid="decision" className={`badge decision ${state.gate.allowed ? "ready" : state.gate.decision === "WAIT" ? "waiting" : "review"}`}>{state.gate.decision}</span>
+                    <span data-testid="decision" className={`badge decision ${gateTone}`}>{state.gate.decision}</span>
                   </div>
                   <p className="decision-reason">{state.gate.reason}</p>
                   <dl className="facts">
@@ -172,7 +183,7 @@ export default function Dashboard() {
                       <div key={id} className={openEvidence === id ? "evidence-item expanded" : "evidence-item"}>
                         <button ref={(node) => { evidenceNodes.current[id] = node; }} aria-expanded={openEvidence === id} aria-controls={`evidence-${id}`}
                           onClick={() => setOpenEvidence(openEvidence === id ? undefined : id)}>
-                          <span><strong>{title}</strong><small>{id}</small></span><span aria-hidden="true">{openEvidence === id ? "−" : "+"}</span>
+                          <span className="evidence-label"><span className="file-icon" aria-hidden="true" /><span><strong>{title}</strong><small>{id}</small></span></span><span className="evidence-toggle" aria-hidden="true">{openEvidence === id ? "−" : "+"}</span>
                         </button>
                         <div className="excerpt" id={`evidence-${id}`} hidden={openEvidence !== id}>
                           <time dateTime={at}>{at.slice(0, 10)} · {displayTime(at)}</time><blockquote>{excerpt}</blockquote>

@@ -61,3 +61,22 @@ test("HTTP API rejects stale input and persists exactly one replay for concurren
   expect(persisted[0].replayId).toBe(analyzed.approvalId);
   expect(persisted[0].events.map((event: { kind: string }) => event.kind)).toEqual(["Approval", "Replay result"]);
 });
+
+test("the 3D scene tilts on hover and respects reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const scene = page.locator(".relay-scene");
+  const tilt = scene.locator(".scene-tilt");
+  const neutral = "matrix(1, 0, 0, 1, 0, 0)";
+  await expect(tilt).toHaveCSS("transform", neutral);
+  await scene.hover({ position: { x: 40, y: 50 } });
+  await expect(tilt).not.toHaveCSS("transform", neutral);
+  await page.getByRole("heading", { name: "Incident triage" }).hover();
+  await expect(tilt).toHaveCSS("transform", neutral);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await scene.hover({ position: { x: 40, y: 50 } });
+  await expect(tilt).toHaveCSS("transform", "none");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByLabel("Demo scenario")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
